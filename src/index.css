@@ -2,20 +2,24 @@
 
 @theme {
   --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-muted-foreground: hsl(var(--muted-foreground));
   --color-card: hsl(var(--card));
 
   --animate-float: float 6s ease-in-out infinite;
-  --animate-pulse-subtle: pulse-subtle 0.5s ease-in-out infinite;
+  --animate-pulse-subtle: pulse-subtle 3s ease-in-out infinite;
   --animate-fade-in: fade-in 0.7s ease-out 0.2s forwards;
   --animate-fade-delay-1: fade-in 0.7s ease-out 0.4s forwards;
   --animate-fade-delay-2: fade-in 0.7s ease-out 0.6s forwards;
   --animate-fade-delay-3: fade-in 0.7s ease-out 0.8s forwards;
   --animate-fade-delay-4: fade-in 0.7s ease-out 1s forwards;
   --animate-meteor: meteor 5s linear infinite;
+
   @keyframes float {
     0%,
     100% {
@@ -31,7 +35,7 @@
       opacity: 1;
     }
     50% {
-      opacity: 0.5;
+      opacity: 0.4;
     }
   }
   @keyframes fade-in {
@@ -47,6 +51,9 @@
   @keyframes meteor {
     0% {
       transform: rotate(215deg) translateX(0);
+      opacity: 0;
+    }
+    10% {
       opacity: 1;
     }
     70% {
@@ -58,6 +65,7 @@
     }
   }
 }
+
 @layer base {
   :root {
     --background: 210 40% 98%;
@@ -68,7 +76,11 @@
     --primary: 250 47% 60%;
     --primary-foreground: 210 40% 98%;
 
+    --secondary: 214 32% 91%;
+    --muted-foreground: 215 16% 47%;
+
     --border: 214 32% 91%;
+    --input: 214 32% 85%;
   }
 
   .dark {
@@ -80,8 +92,13 @@
     --primary: 250 65% 65%;
     --primary-foreground: 213 31% 91%;
 
+    --secondary: 217 33% 14%;
+    --muted-foreground: 215 20% 65%;
+
     --border: 217 33% 20%;
+    --input: 217 33% 24%;
   }
+
   * {
     @apply border-border;
   }
@@ -93,6 +110,7 @@
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
+
 @utility container {
   margin-inline: auto;
   padding-inline: 2rem;
@@ -112,32 +130,39 @@
     max-width: 1440px;
   }
 }
+
 @utility text-glow {
   @apply relative;
   text-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
 }
+
 @utility card-hover {
   @apply transition-transform duration-300 hover:scale-[1.02] hover:shadow-lg;
 }
+
 @utility gradient-border {
   @apply relative rounded-md;
   background: linear-gradient(to right, hsl(var(--card)), hsl(var(--card)));
   background-clip: padding-box;
-  border: 1px solid transparent;
+  border: 1px solid hsl(var(--border));
 }
+
 @utility cosmic-button {
-  @apply px-6 py-3  rounded-full bg-primary text-primary-foreground 
-            transition-all duration-300 hover:shadow-[0_0_10px_rgba(139,92,246,_0.5)]
-            hover:scale-105 active:scale-[0.95];
+  @apply inline-block px-6 py-3 rounded-full bg-primary text-primary-foreground
+    transition-all duration-300 hover:shadow-[0_0_10px_rgba(139,92,246,_0.5)]
+    hover:scale-105 active:scale-[0.95] cursor-pointer;
 }
+
 @utility stars {
-  @apply absolute rounded-full bg-white;
+  @apply absolute rounded-full bg-primary/40 dark:bg-white;
   box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.4);
 }
+
 @utility meteor {
-  @apply absolute bg-gradient-to-r from-white via-white to-transparent rounded-full;
+  @apply absolute bg-gradient-to-r from-primary via-primary/60 to-transparent dark:from-white dark:via-white dark:to-transparent rounded-full;
   box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.3);
 }
+
 #root {
   max-width: 100%;
   margin: 0 auto;

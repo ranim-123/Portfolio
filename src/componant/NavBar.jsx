@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
 import { cn } from "../lib/Utilites.js";
 
 function NavBar() {
-  const NewItem = [
-    { name: "home", href: "#home" },
-    { name: "about", href: "#about" },
-    { name: "skills", href: "#skills" },
-    { name: "projects", href: "#projects" },
-    { name: "contact", href: "#contact" },
+  const navItems = [
+    { name: "Home", href: "#home" },
+    { name: "About", href: "#about" },
+    { name: "Skills", href: "#skills" },
+    { name: "Projects", href: "#projects" },
+    { name: "Contact", href: "#contact" },
   ];
 
   const [isScrolling, setIsScrolling] = useState(false);
@@ -22,10 +23,10 @@ function NavBar() {
   return (
     <nav
       className={cn(
-        "fixed w-full h-20 z-40 transition-all duration-300",
+        "fixed w-full h-20 z-40 transition-all duration-300 flex items-center",
         isScrolling
-          ? "py-4 bg-background/80 backdrop-blur-md shadow-xs"
-          : "py-5"
+          ? "bg-background/80 backdrop-blur-md shadow-xs"
+          : ""
       )}
     >
       <div className="container flex items-center justify-between">
@@ -34,14 +35,14 @@ function NavBar() {
           className="text-xl font-bold text-primary flex items-center"
         >
           <span className="relative z-10">
-            <span className="text-glow text-foreground">PedroTech</span>{" "}
+            <span className="text-glow text-foreground">Ranim Taieb</span>{" "}
             Portfolio
           </span>
         </a>
 
         {/* Desktop view */}
-        <div className="hidden lg:flex space-x-8">
-          {NewItem.map((item, i) => (
+        <div className="hidden lg:flex space-x-8 mr-12">
+          {navItems.map((item, i) => (
             <a
               key={i}
               href={item.href}
@@ -52,22 +53,27 @@ function NavBar() {
           ))}
         </div>
 
-        {/* Mobile toggle */}
+        {/* Mobile toggle (spaced away from fixed theme toggle) */}
         <button
-          className=" lg:hidden text-foreground z-[60] text-lg mr-5 font-medium ${menuOpen ? 'tetx-primary*2' : 'block'}"
+          type="button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          className={cn(
+            "lg:hidden text-foreground z-[60] text-lg mr-12 p-1 font-medium cursor-pointer",
+            menuOpen ? "text-primary" : "block"
+          )}
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          ☰
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
 
         {/* Mobile view overlay */}
         {menuOpen && (
-          <div className="fixed min-h-screen min-w-screen inset-0 bg-background/80 backdrop-blur-md z-50 flex flex-col items-center justify-center space-y-6">
-            {NewItem.map((item, i) => (
+          <div className="fixed inset-0 bg-background/95 backdrop-blur-md z-50 flex flex-col items-center justify-center space-y-6 lg:hidden">
+            {navItems.map((item, i) => (
               <a
                 key={i}
                 href={item.href}
-                className="text-xl font-semibold text-foreground hover:text-primary"
+                className="text-xl font-semibold text-foreground hover:text-primary transition-colors"
                 onClick={() => setMenuOpen(false)}
               >
                 {item.name}
