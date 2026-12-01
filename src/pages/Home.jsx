@@ -1,10 +1,10 @@
 import ChangeThem from "../componant/ChangeThem";
 import StartBackground from "@/componant/StartBackground";
-import Navbar from "@/componant/Navbar";
+import Navbar from "@/componant/NavBar";
 import HomeSection from "@/componant/HomeSection";
 import AboutSection from "../componant/AboutSection";
 import SkillsSection from "../componant/SkillsSection";
-import ProjectsSection from "../componant/projectsSection";
+import ProjectsSection from "../componant/ProjectsSection";
 import ContactSection from "../componant/ContactSection";
 import FooterSection from "../componant/FooterSection";
 function Home() {
